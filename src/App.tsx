@@ -1,23 +1,27 @@
-import { useEffect, useState } from 'react'
-import './App.css'
+import { useState } from "react"
+import "./App.css"
 
-function App() {
-  const [count, setCount] = useState<number>(0)
-  const [resultado, setResultado] = useState("par")
+export function App() {
 
-  useEffect(() => {
-    setResultado(count % 2 === 0 ? "par" : "ímpar")
-  }, [count])
+  const [tarefa, setTarefa] = useState<string>("")
+  const [tarefas, setTarefas] = useState<string[]>([])
+
+
   return (
     <>
-      <button onClick={() => {
-        setCount(oldState => oldState + 1)
-      }}>
-        count is {count}
-      </button>
-      <p>{resultado}</p>
+      <div className="card">
+        <input type="text" id="input-tarefa" onChange={(e) => setTarefa(e.target.value)} />
+        <button onClick={() => {
+          setTarefas(oldState => [...oldState, tarefa])
+        }}> Adicionar Tarefa</button>
+      </div>
+
+      <ul>{
+        tarefas.map( tarefa => (
+          <li>{tarefa}</li>
+        ))
+      }
+      </ul>
     </>
   )
 }
-
-export default App
